@@ -5,7 +5,6 @@ use collect::{
 use dialoguer::{console::Style, Input, Password, Select};
 use indicatif::{ProgressBar, ProgressStyle};
 use keyring::Entry;
-use rayon::prelude::*;
 use std::{
     fs::create_dir_all,
     path::{Path, PathBuf},
@@ -132,7 +131,7 @@ async fn save_slides<P: AsRef<Path> + Sync>(
         .into_iter()
         .collect::<Result<Vec<_>, _>>()?;
 
-    slide_contents.par_iter().enumerate().try_for_each(
+    slide_contents.iter().enumerate().try_for_each(
         |(i, content)| -> Result<(), anyhow::Error> {
             let filename = match slide_contents.len() {
                 1 => format!(

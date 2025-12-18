@@ -10,7 +10,6 @@ use bytes::Bytes;
 use lol_html::{element, html_content::ContentType, HtmlRewriter, Settings};
 use lopdf::{dictionary, Document, Object};
 use mime::Mime;
-use rayon::prelude::*;
 use regex::Regex;
 use std::collections::HashMap;
 use svg2pdf::{
@@ -197,7 +196,7 @@ pub fn convert(slide: &SlideContent) -> Result<Document, PdfConversionError> {
 
     let documents = slide
         .svgs
-        .par_iter()
+        .iter()
         .map(|svg_content| {
             let conversion_options = ConversionOptions::default();
             let page_options = PageOptions::default();
